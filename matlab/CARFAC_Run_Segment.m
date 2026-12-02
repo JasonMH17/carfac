@@ -60,8 +60,7 @@ if n_ears ~= CF.n_ears
   error('bad number of input_waves channels passed to CARFAC_Run')
 end
 
-% Scale input_waves from input_scale_dbspl to CARFAC's native 107 dB SPL, both
-% for RMS=1.
+% Rescale from input_scale_dbspl to CARFAC's native 107 dB SPL at RMS 1.
 input_waves = input_waves * 10^((CF.input_scale_dbspl - 107) / 20);
 
 if ~isfield(CF, 'open_loop')  % Find open_loop in CF or default it.

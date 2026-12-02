@@ -39,8 +39,8 @@ function CF = CARFAC_Design(n_ears, fs, ...
 %
 % CF.input_scale_dbspl is the scale in dB SPL for input waves (default: 94).
 % The default value expects input in pascals i.e. 94 dB SPL (for RMS=1),
-% while CARFAC v1 and v2 use an input scale of 107 dB SPL (for RMS=1).  Set it
-% after design to run input in other units.
+% while CARFAC's native input scale is 107 dB SPL (for RMS=1).  Set it after
+% design to run input in other units.
 %
 % See other functions for designing and characterizing the CARFAC:
 % [naps, CF] = CARFAC_Run(CF, input_waves)

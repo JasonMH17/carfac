@@ -23,9 +23,9 @@ function status = CARFAC_Test(do_plots)
 % optional, defaults to 1 (as when executing the file as a script).
 % Run CARFAC_Test(0) to suppress plotting.
 %
-% The tests set CF.input_scale_dbspl = 107, the native CARFAC v1/v2 input
-% scaling of 107 dB SPL for RMS 1, so their stimuli and golden data are
-% unchanged by the input scale.
+% The tests set CF.input_scale_dbspl = 107, CARFAC's native input scale of
+% 107 dB SPL for RMS 1, so their stimuli and golden data are unchanged by the
+% input scale.
 
 if nargin < 1,
   do_plots = 1;
@@ -932,8 +932,6 @@ function status = test_multiaural_silent_core(do_plots, decimation)
 status = 0;
 fs = 22050;
 t = (0:(1/fs):(0.05 - 1/fs))';  % 50ms
-% Levels assume the v1/v2 input scale of 107 dB SPL at RMS 1.
-% TODO(JasonMH17): Use the default input_scale_dbspl once tests use pascals.
 amplitude = 1e-3;  % -70 dBFS, around 30-40 dB SPL
 
 % c major chord of c-e-g at 523.25, 659.25 and 783.99
