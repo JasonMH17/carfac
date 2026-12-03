@@ -56,8 +56,8 @@ import numpy as np
 #    Normally, users only need to use the `design_and_init_carfac` function to
 #    obtained the hyperparameters, trainable weights (initalized) and states
 #    (initalized). It calls `design_carfac` and then `init_carfac`, which can
-#    also be called separately, e.g. to change weights between them. All the
-#    other design and init functions are called by those two.
+#    also be called separately. All the other design and init functions are
+#    called by those two.
 # 3. Model functions.
 #    Third, the model functions for each step and the `run_segment` function are
 #    defined. These functions are meant to be used after being JITted so one
@@ -1288,8 +1288,7 @@ def design_carfac(
 ) -> Tuple[CarfacHypers, CarfacWeights]:
   """Design the CARFAC model.
 
-  To make a state to run it with, call `init_carfac`, after changing any
-  weights (e.g. `ohc_health`).
+  To make a state to run it with, call `init_carfac`.
 
   Args:
     params: all the design params. Won't be changed in this function.
